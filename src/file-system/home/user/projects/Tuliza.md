@@ -1,0 +1,12 @@
+
+## *Tuliza-Mental-Health-Chatbot*
+
+## 2026
+
+### • HTML, CSS
+### • JavaScript
+
+A private mental health chatbot for Kenya, built from my seminar paper on a Mental Health Informatics System (Kabarak University).
+It explains mental health conditions in plain language, helps people support loved ones, surfaces Kenyan crisis lines and finds the nearest referral hospitals.
+
+Live site: https://tuliza-mind.vercel.app/
