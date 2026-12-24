@@ -6,6 +6,7 @@
 ### • HTML
 ### • CSS
 ### • JavaScript
+!(/images/projects/edufold.png?aspect=1.875)
 
 A responsive HTML5, CSS3, and JavaScript-based University website with a modern design.
 

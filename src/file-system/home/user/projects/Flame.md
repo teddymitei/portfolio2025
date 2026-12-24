@@ -6,6 +6,7 @@
 ### • HTML
 ### • CSS
 ### • JavaScript
+!(/images/projects/flame.png?aspect=1.875)
 
 Website for Flame Occupational Safety, Health and Environment Consultants, a Nakuru-based firm serving workplaces across Kenya.
 

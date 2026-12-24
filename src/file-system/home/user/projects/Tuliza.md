@@ -7,6 +7,7 @@
 ### • CSS
 ### • JavaScript
 ### • Chatbot
+!(/images/projects/tuliza.png?aspect=1.875)
 
 A private mental health chatbot for Kenya, built from my seminar paper on a Mental Health Informatics System (Kabarak University).
 
