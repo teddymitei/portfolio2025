@@ -54,6 +54,18 @@ generateFS(
   })
 );
 
+// Show projects in the same order as the Projects list on the page
+const PROJECT_ORDER = ["Tuliza.md", "DIY_IT_Support.md", "Flame.md", "Silicone_Tundra.md", "Makao_Stays.md", "Safiri_Trips.md", "Atlas_Antiqua.md", "Orbiter.md", "Product_Review_Analysis.md", "Full_Stack_Capstone.md", "IBM_Cloud_Capstone.md", "RedStore.md", "Staybnb.md", "Edufold.md"];
+(function sortProjects(folder: any) {
+  if (!folder || !folder.children) return;
+  if (folder.name === "projects")
+    folder.children.sort((a: any, b: any) => {
+      const i = PROJECT_ORDER.indexOf(a.name), j = PROJECT_ORDER.indexOf(b.name);
+      return (i < 0 ? 999 : i) - (j < 0 ? 999 : j);
+    });
+  folder.children.forEach(sortProjects);
+})(disk);
+
 console.log(disk);
 
 
