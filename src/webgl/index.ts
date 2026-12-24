@@ -150,7 +150,8 @@ export default function WebGL() {
       canvas: canvas,
     });
     renderer.setSize(sizes.width, sizes.height);
-    renderer.setPixelRatio(2);
+    // sharp on retina screens without drawing 4x the pixels on ordinary ones
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputEncoding = THREE.sRGBEncoding;
 
     function updateCanvasSize(width: number, height: number) {
@@ -226,6 +227,8 @@ export default function WebGL() {
      */
 
     const clock = new THREE.Clock();
+    let smooth = scroll;
+    let lastOpacity = -1;
     const tick = () => {
       stats.begin();
 
@@ -233,17 +236,35 @@ export default function WebGL() {
 
       const elapsedTime = clock.getElapsedTime();
 
-      const zoomFac = valMap(scroll, [0, 1], [0, 1]);
+      // ease the 3D scene towards the scroll position so wheel steps glide
+      const ease = 1 - Math.exp(-Math.min(deltaTime, 0.1) * 10);
+      smooth += (scroll - smooth) * ease;
+      if (Math.abs(scroll - smooth) < 0.0005) smooth = scroll;
+
+      // once the computer has faded out, stop drawing it
+      const opacity = valMap(smooth, [1.25, 1.75], [1, 0]);
+      if (opacity !== lastOpacity) {
+        canvas.style.opacity = `${opacity}`;
+        canvas.style.visibility = opacity <= 0 ? "hidden" : "visible";
+        lastOpacity = opacity;
+      }
+      if (opacity <= 0) {
+        stats.end();
+        window.requestAnimationFrame(tick);
+        return;
+      }
+
+      const zoomFac = valMap(smooth, [0, 1], [0, 1]);
 
       camera.position.z = valMap(
-        scroll,
+        smooth,
         [0, 1],
         [-2.5 - sizes.portraitOffset, -10 - sizes.portraitOffset]
       );
 
       computerGroup.position.x = controlProps.computerHorizontal * zoomFac;
       computerGroup.position.y = valMap(
-        scroll,
+        smooth,
         [0, 1],
         [0, controlProps.computerHeight]
       );
@@ -251,18 +272,16 @@ export default function WebGL() {
       computerGroup.rotation.y = controlProps.computerAngle * zoomFac;
 
       camera.position.x =
-        computerParallax.x * valMap(scroll, [0, 1], [0.2, 5]) * 0.1 +
+        computerParallax.x * valMap(smooth, [0, 1], [0.2, 5]) * 0.1 +
         camera.position.x * 0.9;
       camera.position.y =
-        computerParallax.y * valMap(scroll, [0, 1], [0.2, 1.5]) * 0.1 +
+        computerParallax.y * valMap(smooth, [0, 1], [0.2, 1.5]) * 0.1 +
         camera.position.y * 0.9;
 
       camera.lookAt(new Vector3(0, 0, 0));
 
-      canvas.style.opacity = `${valMap(scroll, [1.25, 1.75], [1, 0])}`;
-
       if (sizes.portraitOffset > 0.5)
-        computerGroup.rotation.z = valMap(scroll, [0, 1], [-Math.PI / 2, 0]);
+        computerGroup.rotation.z = valMap(smooth, [0, 1], [-Math.PI / 2, 0]);
       else computerGroup.rotation.z = 0;
 
       if (assists.crtMesh.morphTargetInfluences) {
