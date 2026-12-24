@@ -75,6 +75,8 @@ export default function Terminal(screenTextEngine: {
       textarea.focus();
 
       if (e.key.length === 1) {
+        // we insert this first key ourselves, so stop the browser typing it again
+        e.preventDefault();
         textarea.value =
           textarea.value.slice(0, lastSelection) +
           e.key +
