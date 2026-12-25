@@ -6,7 +6,7 @@
 ### • HTML
 ### • CSS
 ### • JavaScript
-!(/images/projects/redstore.png?aspect=1.875)
+!(/images/projects/redstore.png?aspect=1.8750)
 
 An e-commerce website front-end design with engaging product displays and user-friendly navigation menus.
 

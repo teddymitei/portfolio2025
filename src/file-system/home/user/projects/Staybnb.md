@@ -6,7 +6,7 @@
 ### • HTML
 ### • CSS
 ### • JavaScript
-!(/images/projects/staybnb.png?aspect=1.875)
+!(/images/projects/staybnb.png?aspect=1.8750)
 
 Developed a responsive web application for a fictional Airbnb clone using HTML, CSS, and JavaScript.
 

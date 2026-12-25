@@ -6,7 +6,7 @@
 ### • HTML
 ### • CSS
 ### • JavaScript
-!(/images/projects/makao-stays.png?aspect=1.875)
+!(/images/projects/makao-stays.png?aspect=1.8750)
 
 A working stays booking platform rebuilt from my Staybnb design: search with date and guest pickers, filters, availability calendar, bookings, wishlist and hosting.
 

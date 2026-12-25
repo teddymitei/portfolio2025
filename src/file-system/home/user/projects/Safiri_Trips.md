@@ -7,7 +7,7 @@
 ### • CSS
 ### • JavaScript
 ### • Bootstrap
-!(/images/projects/safiri-trips.png?aspect=1.875)
+!(/images/projects/safiri-trips.png?aspect=1.9512)
 
 A working tour booking site rebuilt from my TripTok design: tour search and filters, day-by-day itineraries, departures, a live 30% promo countdown, bookings and e-tickets.
 
